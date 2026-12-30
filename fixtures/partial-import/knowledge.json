@@ -1,0 +1,130 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-interface-index-fixture-partial-import",
+  "edition": "0.1.0",
+  "source": "bed68a240692f31ff972bd4c63c6c5a2179b14b6de1ad74be40ea25ac5bce415",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check a documented partial exit against the number of persisted records. A failed call with no persisted records is separate.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-interface-index/partial-import",
+    "edition": "0.1.0",
+    "fields": {
+      "partialCode": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "partial-import": {
+        "kind": "rule",
+        "explanation": "Check a documented partial exit against the number of persisted records. A failed call with no persisted records is separate.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "exitCode": "integer",
+          "written": "integer",
+          "total": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "exitCode"
+                },
+                {
+                  "field": "partialCode"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "written"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "written"
+                },
+                {
+                  "input": "total"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/partial-import/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/partial-import/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/partial-import/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "partialCode": {
+          "value": 3,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "partialCode": {
+          "value": 3,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

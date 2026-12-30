@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "allow-overwrite",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "flag": "--replace",
+      "revision": 4,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-overwrite",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "flag": "--replace",
+      "revision": 6,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "allow-overwrite",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "flag": "--replace",
+      "revision": 2,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-overwrite",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "flag": "--replace",
+      "revision": 4,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "partial-import",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "exitCode": 3,
+      "written": 4,
+      "total": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "partial-import",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "exitCode": 3,
+      "written": 8,
+      "total": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "partial-import",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "exitCode": 3,
+      "written": 1,
+      "total": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "partial-import",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "exitCode": 3,
+      "written": 4,
+      "total": 8
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
