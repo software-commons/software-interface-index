@@ -19,6 +19,7 @@ Change a default while preserving a flag name. Compare partial import and comple
 
 - [allow-overwrite](fixtures/allow-overwrite/knowledge.json) — Require an explicit overwrite flag and write permission during its supported interface revisions. The conflict case disputes `removed`.
 - [partial-import](fixtures/partial-import/knowledge.json) — Check a documented partial exit against the number of persisted records. A failed call with no persisted records is separate. The conflict case disputes `partialCode`.
+- [resolve-retry-count](fixtures/resolve-retry-count/knowledge.json) — Check the proposed count for this overload. Omission ignores the supplied slot and selects the default. Explicit null is invalid. An explicit count can range from zero through the maximum. The conflict case disputes `signature`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

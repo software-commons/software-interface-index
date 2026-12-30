@@ -1,0 +1,182 @@
+[
+  {
+    "operation": "resolve-retry-count",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "omitted",
+      "supplied": 0,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "null",
+      "supplied": 0,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "value",
+      "supplied": 0,
+      "resolved": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "signature": "send-v2",
+      "presence": "omitted",
+      "supplied": 0,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v1",
+      "presence": "omitted",
+      "supplied": 0,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "omitted",
+      "supplied": 0,
+      "resolved": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "null",
+      "supplied": 0,
+      "resolved": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "omitted",
+      "supplied": 8,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "value",
+      "supplied": 8,
+      "resolved": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "value",
+      "supplied": 9,
+      "resolved": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "value",
+      "supplied": -1,
+      "resolved": -1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-retry-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "signature": "send-v2",
+      "presence": "value",
+      "supplied": 2,
+      "resolved": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

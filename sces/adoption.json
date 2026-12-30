@@ -52,6 +52,24 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "resolve-retry-count": {
+      "scope_dimensions": [
+        "entrypoint",
+        "revision",
+        "invocation",
+        "signature",
+        "default-count",
+        "max-count"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

@@ -1,0 +1,209 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-interface-index-fixture-resolve-retry-count",
+  "edition": "0.1.0",
+  "source": "b0e830eb698ffec2af8c83da3933a111545cb2c8cf342243f1ba3ee580273be1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check the proposed count for this overload. Omission ignores the supplied slot and selects the default. Explicit null is invalid. An explicit count can range from zero through the maximum.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-interface-index/resolve-retry-count",
+    "edition": "0.1.0",
+    "fields": {
+      "signature": "string",
+      "defaultCount": "integer",
+      "maxCount": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "resolve-retry-count": {
+        "kind": "rule",
+        "explanation": "Check the proposed count for this overload. Omission ignores the supplied slot and selects the default. Explicit null is invalid. An explicit count can range from zero through the maximum.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "signature": "string",
+          "presence": "string",
+          "supplied": "integer",
+          "resolved": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "signature"
+                },
+                {
+                  "field": "signature"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "resolved"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "resolved"
+                },
+                {
+                  "field": "maxCount"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        {
+                          "input": "presence"
+                        },
+                        {
+                          "const": "omitted"
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "input": "resolved"
+                        },
+                        {
+                          "field": "defaultCount"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        {
+                          "input": "presence"
+                        },
+                        {
+                          "const": "value"
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "input": "supplied"
+                        },
+                        {
+                          "input": "resolved"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/resolve-retry-count/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/resolve-retry-count/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/resolve-retry-count/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "signature": {
+          "value": "send-v2",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "defaultCount": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxCount": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "signature": {
+          "value": "send-v2",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "defaultCount": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxCount": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
