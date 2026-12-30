@@ -1,0 +1,159 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-interface-index-fixture-allow-overwrite",
+  "edition": "0.1.0",
+  "source": "6fea4e0d3be168ae869a73ddcd8c3df5f4d89d5a6f49f8cb97513ec51f5e1496",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require an explicit overwrite flag and write permission during its supported interface revisions.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-interface-index/allow-overwrite",
+    "edition": "0.1.0",
+    "fields": {
+      "flag": "string",
+      "since": "integer",
+      "removed": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "allow-overwrite": {
+        "kind": "rule",
+        "explanation": "Require an explicit overwrite flag and write permission during its supported interface revisions.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "flag": "string",
+          "revision": "integer",
+          "canWrite": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "flag"
+                },
+                {
+                  "field": "flag"
+                }
+              ]
+            },
+            {
+              "input": "canWrite"
+            },
+            {
+              "lte": [
+                {
+                  "field": "since"
+                },
+                {
+                  "input": "revision"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "removed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/allow-overwrite/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/allow-overwrite/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/allow-overwrite/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "flag": {
+          "value": "--replace",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 6,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "flag": {
+          "value": "--replace",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 6,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

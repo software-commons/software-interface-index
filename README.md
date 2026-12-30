@@ -2,7 +2,7 @@
 
 Find out how to call a software command or API and what can change when you do.
 
-**Planned.** This charter describes intended work. It provides no dataset, implementation, qualification or release.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for allow-overwrite, partial-import, resolve-retry-count. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 
