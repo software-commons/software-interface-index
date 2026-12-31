@@ -139,6 +139,12 @@ requires its own reviewed design, inputs, environment and independent replay.
 
 ## Offline work-list check
 
+Before proposing a shared identity, [compare passage boundaries and
+qualified targets](mentions.md) across the two occurrence lists.
+Keep overlapping passages, unresolved names and competing owners visible.
+The original work-list checker below accepts only previously assigned
+groups. Reviewers must decide those assignments separately.
+
 Run with Python 3.12 and its standard library at the repository root.
 
 ```sh
