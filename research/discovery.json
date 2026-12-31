@@ -1,0 +1,76 @@
+{
+  "task": "interface-path-001",
+  "revision": 1,
+  "stage": "pre-source",
+  "subject": "Python pathlib.Path",
+  "cutoff_exclusive": "2026-12-31T00:00:00Z",
+  "anchors": [
+    {"id": "51a33e99d5ed462c8d12d736f769c5c9", "edition": "3.12.0"},
+    {"id": "bd8930afe49c42a5a8a77da3d36b870f", "edition": "3.13.0"}
+  ],
+  "routes": {
+    "release": {
+      "id": "774a3b04fc83427780509aeab83f13cf",
+      "search": ["https://www.python.org/downloads/", "https://www.python.org/downloads/release/python-{digits}/", "https://github.com/python/cpython/tree/v{edition}"],
+      "follow": "Reconcile the publisher chronology, withdrawn editions, release archives, manifests, tag target and documentation build."
+    },
+    "manual": {
+      "id": "ea1ad024230a42bbab94686d4985cd45",
+      "search": ["https://docs.python.org/release/{edition}/library/pathlib.html", "https://github.com/python/cpython/blob/v{edition}/Doc/library/pathlib.rst"],
+      "follow": "Census the archive index, chapter, every base and variant, cross-references, inclusions, notes and examples. Inspect omitted or conditional markup."
+    },
+    "declarations": {
+      "id": "6cc3a2cc32ac41f09ee2a1efaba79e73",
+      "search": ["https://github.com/python/cpython/tree/v{edition}/Lib", "https://github.com/python/cpython/tree/v{edition}/Lib/test"],
+      "follow": "Read the tagged tree as bytes. Trace exports, base definitions, overrides, generated bindings, aliases, platform guards, tests, versioned type declarations and omissions."
+    },
+    "delegates": {
+      "id": "62ede94c2e7c46c6817f1e0948c3f460",
+      "search": ["https://docs.python.org/release/{edition}/library/functions.html", "https://docs.python.org/release/{edition}/library/io.html", "https://docs.python.org/release/{edition}/library/os.html"],
+      "follow": "Resolve every incorporated clause and its exceptions, including file modes, text conversion, stream lifetime, path conversion, error and host rules. Check the exact host authority for host questions."
+    },
+    "history": {
+      "id": "5f5811f0adb141d3a6a4bb19e1b9b54d",
+      "search": ["https://docs.python.org/release/{edition}/whatsnew/{minor}.html", "https://docs.python.org/release/{edition}/whatsnew/changelog.html", "https://github.com/python/cpython/tree/v{edition}/Misc"],
+      "follow": "Trace additions, prior spellings, warning schedules, removals and backports from release notes, archived change entries and earlier manuals."
+    },
+    "corrections": {
+      "id": "4d22fbd8d8124f24a436d2af6dd94fb9",
+      "search": ["https://github.com/python/cpython/issues", "https://github.com/python/cpython/commits/{minor}/", "https://www.python.org/downloads/"],
+      "follow": "Search by subject, each alias, parameter, warning and affected version through cutoff. Trace fixes, errata and later patch notes to exact revisions. Recheck newer notices separately."
+    },
+    "rights": {
+      "id": "75d40473569e4b6d9cecea8f6b51f67c",
+      "search": ["https://docs.python.org/release/{edition}/license.html", "https://github.com/python/cpython/blob/v{edition}/LICENSE"],
+      "follow": "Locate the controlling terms and notices per item and component, including outside references, contributed text and corrections."
+    }
+  },
+  "families": {
+    "API signatures and defaults": ["entry", "binding", "default"],
+    "Preconditions": ["access", "host"],
+    "Return values and errors": ["return", "error"],
+    "Side effects and repeat calls": ["read", "write", "repeat"],
+    "Version changes and deprecations": ["change", "lifecycle"]
+  },
+  "questions": {
+    "entry": ["Which public spelling or operator reaches which receiver and defining owner?", "direct inherited overridden alias constructor property operator host-only"],
+    "binding": ["Which full argument structure selects which overload?", "positional keyword variadic missing-required duplicate extra wrong-type ambiguous"],
+    "default": ["What controls the value when omitted?", "omitted explicit-default explicit-null explicit-other zero empty context-dependent"],
+    "access": ["What must hold before access or mutation?", "missing-parent missing-leaf existing-file directory link broken-link same-target read-denied write-denied"],
+    "host": ["Which context changes applicability?", "posix windows other-host relative absolute case-sensitive case-folded unsupported-variant unknown-host"],
+    "return": ["Which value, type and resource lifetime are promised?", "eager lazy stream count empty null sentinel deferred-error"],
+    "error": ["Which failure is visible when, with which effects?", "binding precondition opening conversion transfer closing iteration suppressed propagated multiple-failures"],
+    "read": ["Does access read metadata, contents or neither?", "metadata text binary encoding newline empty-file conversion-failure"],
+    "write": ["When can existing state change?", "create exclusive overwrite truncate append replace delete metadata-only partial no-effect undetermined"],
+    "repeat": ["What follows a second invocation with the first outcome uncertain?", "after-success after-failure after-partial lost-result intervening-change"],
+    "change": ["What differs between the two editions at fixed conditions?", "added unchanged renamed split changed-default changed-effect one-sided unresolved"],
+    "lifecycle": ["What applies at each revision boundary?", "available discouraged deprecated warning scheduled-removal removed restored"]
+  },
+  "outcomes": ["accepted", "binding-failure", "precondition-failure", "effect-failure", "partial", "deferred", "unresolved"],
+  "peer_triggers": {
+    "capability-index": "An abstract ability is assigned to the call.",
+    "language-index": "The conclusion relies on an edition's invocation grammar.",
+    "protocol-index": "The API promises a named exchange sequence.",
+    "software-index": "The call is attributed to a marketed release."
+  }
+}
