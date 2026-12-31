@@ -15,6 +15,13 @@ Abstract abilities, grammar, product availability, wire protocols and compatibil
 - Which exit status signals a partial import?
 - Does repeating a request create another record?
 
+## Compare a call across two editions
+
+The call looks the same. What happens when a read is blocked?
+[Compare the declaration, body and shared condition](research/sections.md)
+in two invented manuals. Then try a redirect and see which comparisons
+remain open. The exercise runs offline.
+
 ## Evidence and limitations
 
 Publisher references, versioned declarations, change logs and controlled tests should distinguish promises from observed behavior. Undocumented effects remain uncertain.
